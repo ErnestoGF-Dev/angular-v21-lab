@@ -3,7 +3,8 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": false
+    "analytics": false,
+    "schematicCollections": ["angular-eslint"]
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -25,7 +26,10 @@
                 "input": "projects/rick-morty-app/public"
               }
             ],
-            "styles": ["projects/rick-morty-app/src/styles.css"],
+            "styles": [
+              "projects/rick-morty-app/src/material-theme.scss",
+              "projects/rick-morty-app/src/styles.css"
+            ],
             "server": "projects/rick-morty-app/src/main.server.ts",
             "outputMode": "server",
             "security": {
@@ -73,6 +77,16 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/rick-morty-app/**/*.ts",
+              "projects/rick-morty-app/**/*.html"
+            ],
+            "eslintConfig": "projects/rick-morty-app/eslint.config.js"
+          }
         }
       }
     }
